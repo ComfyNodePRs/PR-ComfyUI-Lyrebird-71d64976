@@ -1,0 +1,8 @@
+{
+  "name": "Slow-mo",
+  "category": "Fun",
+  "icon": "🐢",
+  "params": {
+    "speed": 0.6
+  }
+}

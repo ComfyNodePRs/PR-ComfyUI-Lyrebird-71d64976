@@ -1,0 +1,13 @@
+{
+  "name": "Giant",
+  "category": "Creatures",
+  "icon": "🗿",
+  "params": {
+    "pitch_st": -6,
+    "formant": 0.65,
+    "stretch": 0.85,
+    "bass_db": 5,
+    "echo_mix": 0.15,
+    "echo_ms": 300
+  }
+}

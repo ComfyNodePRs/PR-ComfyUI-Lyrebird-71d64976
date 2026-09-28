@@ -1,0 +1,14 @@
+{
+  "name": "Cyborg",
+  "category": "Sci-fi",
+  "icon": "🦾",
+  "params": {
+    "pitch_st": -2,
+    "robot": 0.5,
+    "ring_hz": 60,
+    "ring_mix": 0.25,
+    "chorus_mix": 0.3,
+    "echo_ms": 60,
+    "echo_mix": 0.2
+  }
+}

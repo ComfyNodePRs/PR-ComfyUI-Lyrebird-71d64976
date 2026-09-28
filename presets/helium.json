@@ -1,0 +1,9 @@
+{
+  "name": "Helium",
+  "category": "Fun",
+  "icon": "🎈",
+  "params": {
+    "pitch_st": 3,
+    "formant": 1.6
+  }
+}

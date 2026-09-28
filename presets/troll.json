@@ -1,0 +1,12 @@
+{
+  "name": "Troll",
+  "category": "Creatures",
+  "icon": "🧌",
+  "params": {
+    "pitch_st": -4,
+    "formant": 0.8,
+    "drive_db": 6,
+    "presence_db": 3,
+    "bass_db": 3
+  }
+}

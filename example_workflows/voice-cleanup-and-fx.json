@@ -1,0 +1,325 @@
+{
+  "id": "3631e24f-dd03-4b5c-b9ef-68ab586f2936",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadAudio",
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        282.798828125,
+        136
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "COMBO",
+          "widget": {
+            "name": "audio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "AUDIOUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "voice.wav",
+        ""
+      ],
+      "widgets_values_named": {
+        "audio": "lyrebird_12s.wav",
+        "upload": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "LyrebirdVoiceCleanup",
+      "pos": [
+        390,
+        160
+      ],
+      "size": [
+        270,
+        178
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        },
+        {
+          "localized_name": "high_pass_hz",
+          "name": "high_pass_hz",
+          "type": "INT",
+          "widget": {
+            "name": "high_pass_hz"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "hum_removal",
+          "name": "hum_removal",
+          "type": "COMBO",
+          "widget": {
+            "name": "hum_removal"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "noise_reduction",
+          "name": "noise_reduction",
+          "type": "FLOAT",
+          "widget": {
+            "name": "noise_reduction"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "gate_threshold_db",
+          "name": "gate_threshold_db",
+          "type": "FLOAT",
+          "widget": {
+            "name": "gate_threshold_db"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "de_ess",
+          "name": "de_ess",
+          "type": "FLOAT",
+          "widget": {
+            "name": "de_ess"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "normalize_lufs",
+          "name": "normalize_lufs",
+          "type": "COMBO",
+          "widget": {
+            "name": "normalize_lufs"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LyrebirdVoiceCleanup"
+      },
+      "widgets_values": [
+        80,
+        "off",
+        0.5,
+        -80,
+        0,
+        "-16"
+      ],
+      "widgets_values_named": {
+        "high_pass_hz": 80,
+        "hum_removal": "off",
+        "noise_reduction": 0.5,
+        "gate_threshold_db": -80,
+        "de_ess": 0,
+        "normalize_lufs": "-16"
+      }
+    },
+    {
+      "id": 3,
+      "type": "LyrebirdVoiceFX",
+      "pos": [
+        760,
+        40
+      ],
+      "size": [
+        470,
+        727
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "localized_name": "params",
+          "name": "params",
+          "type": "STRING",
+          "widget": {
+            "name": "params"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LyrebirdVoiceFX",
+        "lyrebird_ui": {
+          "name": "Dragon",
+          "blend_with": null,
+          "blend": 0.3,
+          "macros": {
+            "gender": 0,
+            "age": 0
+          }
+        },
+        "lyrebird_id": "3631e24f-dd03-4b5c-b9ef-68ab586f2936:3"
+      },
+      "widgets_values": [
+        "{\"pitch_st\":-9,\"formant\":0.72,\"robot\":0,\"breath\":0,\"vibrato_depth\":0,\"vibrato_rate\":5,\"speed\":1,\"reverse\":false,\"stretch\":1,\"bass_db\":6,\"presence_db\":0,\"treble_db\":0,\"low_cut_hz\":0,\"high_cut_hz\":20000,\"drive_db\":14,\"bitcrush_bits\":16,\"ring_mix\":0.25,\"ring_hz\":45,\"chorus_mix\":0,\"tremolo_depth\":0,\"chorus_rate\":1,\"tremolo_rate\":5,\"compress\":0,\"echo_mix\":0,\"reverb_mix\":0.3,\"echo_ms\":250,\"echo_feedback\":0.3,\"reverb_size\":0.8,\"reverb_damping\":0.5,\"mix\":1,\"gain_db\":0,\"bypass\":[]}",
+        ""
+      ],
+      "widgets_values_named": {
+        "params": "{\"pitch_st\":-9,\"formant\":0.72,\"robot\":0,\"breath\":0,\"vibrato_depth\":0,\"vibrato_rate\":5,\"speed\":1,\"reverse\":false,\"stretch\":1,\"bass_db\":6,\"presence_db\":0,\"treble_db\":0,\"low_cut_hz\":0,\"high_cut_hz\":20000,\"drive_db\":14,\"bitcrush_bits\":16,\"ring_mix\":0.25,\"ring_hz\":45,\"chorus_mix\":0,\"tremolo_depth\":0,\"chorus_rate\":1,\"tremolo_rate\":5,\"compress\":0,\"echo_mix\":0,\"reverb_mix\":0.3,\"echo_ms\":250,\"echo_feedback\":0.3,\"reverb_size\":0.8,\"reverb_damping\":0.5,\"mix\":1,\"gain_db\":0,\"bypass\":[]}",
+        "lyrebird": ""
+      }
+    },
+    {
+      "id": 4,
+      "type": "PreviewAudio",
+      "pos": [
+        1260,
+        160
+      ],
+      "size": [
+        270,
+        88
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        },
+        {
+          "localized_name": "audioUI",
+          "name": "audioUI",
+          "type": "AUDIO_UI",
+          "widget": {
+            "name": "audioUI"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "AUDIO"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        -159.55555555555554,
+        140
+      ]
+    }
+  },
+  "version": 0.4
+}

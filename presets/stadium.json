@@ -1,0 +1,12 @@
+{
+  "name": "Stadium",
+  "category": "Places",
+  "icon": "🏟️",
+  "params": {
+    "echo_ms": 600,
+    "echo_mix": 0.3,
+    "reverb_size": 0.9,
+    "reverb_mix": 0.3,
+    "low_cut_hz": 150
+  }
+}

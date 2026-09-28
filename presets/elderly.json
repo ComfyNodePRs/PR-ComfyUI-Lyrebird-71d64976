@@ -1,0 +1,14 @@
+{
+  "name": "Elderly",
+  "category": "Characters",
+  "icon": "👴",
+  "params": {
+    "pitch_st": -1,
+    "formant": 0.95,
+    "vibrato_depth": 0.35,
+    "vibrato_rate": 6,
+    "breath": 0.35,
+    "tremolo_depth": 0.15,
+    "treble_db": -3
+  }
+}

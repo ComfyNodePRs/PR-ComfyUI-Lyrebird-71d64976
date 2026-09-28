@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-lyrebird"
+version = "0.1.0"
+description = "Voice effects and voice changer for ComfyUI: clean up recordings, transform voices (monster, robot, gender, age…) with presets, live preview"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+authors = [{ name = "Alexander Garzon" }]
+keywords = ["comfyui", "audio", "voice-changer", "voice-effects"]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy",
+    "scipy>=1.10",
+    "pedalboard>=0.9.17,!=0.9.25",
+    "pyworld-prebuilt",
+    "noisereduce>=3.0",
+    "pyloudnorm>=0.1.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aiohttp>=3.9",
+    "pytest-aiohttp>=1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/agarzon/ComfyUI-Lyrebird"
+
+# ComfyUI Registry metadata (used by `comfy node publish`).
+[tool.comfy]
+PublisherId = "agarzon"
+DisplayName = "Lyrebird"
+requires-comfyui = ">=0.4.0"
+Icon = "https://raw.githubusercontent.com/agarzon/ComfyUI-Lyrebird/main/assets/icon.jpg"
+Banner = "https://raw.githubusercontent.com/agarzon/ComfyUI-Lyrebird/main/assets/banner.jpg"
+
+[tool.setuptools.packages.find]
+include = ["lyrebird*"]
+exclude = ["tests*", "docker*", "web*", "docs*", "presets*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
+xfail_strict = true
+asyncio_mode = "auto"

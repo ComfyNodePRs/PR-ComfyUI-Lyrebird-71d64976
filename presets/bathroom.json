@@ -1,0 +1,11 @@
+{
+  "name": "Bathroom",
+  "category": "Places",
+  "icon": "🚿",
+  "params": {
+    "reverb_size": 0.35,
+    "reverb_damping": 0.1,
+    "reverb_mix": 0.4,
+    "presence_db": 3
+  }
+}

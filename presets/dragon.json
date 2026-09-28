@@ -1,0 +1,15 @@
+{
+  "name": "Dragon",
+  "category": "Creatures",
+  "icon": "🐉",
+  "params": {
+    "pitch_st": -9,
+    "formant": 0.72,
+    "drive_db": 14,
+    "ring_hz": 45,
+    "ring_mix": 0.25,
+    "bass_db": 6,
+    "reverb_size": 0.8,
+    "reverb_mix": 0.3
+  }
+}

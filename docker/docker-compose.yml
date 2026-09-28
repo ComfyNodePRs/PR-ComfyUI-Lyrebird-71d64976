@@ -1,0 +1,25 @@
+services:
+  comfyui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Override with `docker compose build --build-arg COMFYUI_REF=v0.3.27`
+        COMFYUI_REF: master
+    image: comfyui-lyrebird-dev:latest
+    container_name: comfyui-lyrebird-dev
+    ports:
+      - "8188:8188"
+    volumes:
+      # The node under development: bind-mount the repo into custom_nodes so
+      # edits reload on container restart.
+      - ../:/opt/ComfyUI/custom_nodes/comfyui-lyrebird:rw
+      # Persistent ComfyUI user dir (user presets live under lyrebird/presets).
+      - comfyui_user:/opt/ComfyUI/user
+      # Test recordings: drop files on the host, load them with Load Audio. Gitignored.
+      - ./sample-files/input:/opt/ComfyUI/input:rw
+      - ./sample-files/output:/opt/ComfyUI/output:rw
+    restart: unless-stopped
+
+volumes:
+  comfyui_user:

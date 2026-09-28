@@ -1,0 +1,14 @@
+{
+  "name": "Possessed",
+  "category": "Spooky",
+  "icon": "🩸",
+  "params": {
+    "pitch_st": -8,
+    "formant": 0.8,
+    "chorus_mix": 0.7,
+    "drive_db": 10,
+    "ring_hz": 30,
+    "ring_mix": 0.2,
+    "reverb_mix": 0.3
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Goblin",
+  "category": "Creatures",
+  "icon": "👺",
+  "params": {
+    "pitch_st": 5,
+    "formant": 1.25,
+    "drive_db": 6,
+    "presence_db": 5
+  }
+}

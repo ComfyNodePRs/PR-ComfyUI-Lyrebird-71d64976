@@ -1,0 +1,13 @@
+{
+  "name": "Underwater",
+  "category": "Places",
+  "icon": "🌊",
+  "params": {
+    "high_cut_hz": 1200,
+    "chorus_mix": 0.6,
+    "chorus_rate": 2.5,
+    "tremolo_rate": 4,
+    "tremolo_depth": 0.25,
+    "reverb_mix": 0.3
+  }
+}

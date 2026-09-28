@@ -1,0 +1,14 @@
+{
+  "name": "Narrator",
+  "category": "Characters",
+  "icon": "🎬",
+  "params": {
+    "pitch_st": -3,
+    "formant": 0.92,
+    "bass_db": 5,
+    "presence_db": 3,
+    "compress": 0.7,
+    "reverb_mix": 0.12,
+    "reverb_size": 0.7
+  }
+}

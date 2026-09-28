@@ -1,0 +1,10 @@
+{
+  "name": "Cathedral",
+  "category": "Places",
+  "icon": "⛪",
+  "params": {
+    "reverb_size": 1,
+    "reverb_damping": 0.2,
+    "reverb_mix": 0.5
+  }
+}

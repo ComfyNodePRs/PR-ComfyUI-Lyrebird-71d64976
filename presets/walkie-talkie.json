@@ -1,0 +1,12 @@
+{
+  "name": "Walkie-talkie",
+  "category": "Devices",
+  "icon": "📟",
+  "params": {
+    "low_cut_hz": 500,
+    "high_cut_hz": 3000,
+    "drive_db": 16,
+    "bitcrush_bits": 8,
+    "compress": 0.9
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Gramophone",
+  "category": "Devices",
+  "icon": "🎺",
+  "params": {
+    "low_cut_hz": 250,
+    "high_cut_hz": 4000,
+    "bitcrush_bits": 10,
+    "tremolo_rate": 0.6,
+    "tremolo_depth": 0.1,
+    "drive_db": 4
+  }
+}

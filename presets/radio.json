@@ -1,0 +1,12 @@
+{
+  "name": "Radio",
+  "category": "Devices",
+  "icon": "📻",
+  "params": {
+    "low_cut_hz": 300,
+    "high_cut_hz": 5000,
+    "drive_db": 8,
+    "compress": 0.8,
+    "presence_db": 5
+  }
+}

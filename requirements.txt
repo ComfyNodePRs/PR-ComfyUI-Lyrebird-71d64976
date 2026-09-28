@@ -1,0 +1,6 @@
+numpy
+scipy>=1.10
+pedalboard>=0.9.17,!=0.9.25
+pyworld-prebuilt
+noisereduce>=3.0
+pyloudnorm>=0.1.1

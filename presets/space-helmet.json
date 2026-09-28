@@ -1,0 +1,13 @@
+{
+  "name": "Space Helmet",
+  "category": "Sci-fi",
+  "icon": "👨‍🚀",
+  "params": {
+    "low_cut_hz": 300,
+    "high_cut_hz": 4000,
+    "echo_ms": 30,
+    "echo_mix": 0.25,
+    "drive_db": 4,
+    "compress": 0.6
+  }
+}

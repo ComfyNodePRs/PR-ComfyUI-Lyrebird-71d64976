@@ -1,0 +1,14 @@
+{
+  "name": "Ghost",
+  "category": "Spooky",
+  "icon": "👻",
+  "params": {
+    "breath": 0.5,
+    "reverb_size": 0.95,
+    "reverb_mix": 0.5,
+    "echo_ms": 400,
+    "echo_mix": 0.25,
+    "tremolo_rate": 3,
+    "tremolo_depth": 0.2
+  }
+}

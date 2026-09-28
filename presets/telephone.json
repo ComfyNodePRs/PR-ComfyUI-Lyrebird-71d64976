@@ -1,0 +1,12 @@
+{
+  "name": "Telephone",
+  "category": "Devices",
+  "icon": "☎️",
+  "params": {
+    "low_cut_hz": 400,
+    "high_cut_hz": 3400,
+    "drive_db": 6,
+    "compress": 0.6,
+    "bitcrush_bits": 12
+  }
+}

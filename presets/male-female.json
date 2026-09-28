@@ -1,0 +1,9 @@
+{
+  "name": "Male → Female",
+  "category": "Characters",
+  "icon": "👩",
+  "params": {
+    "pitch_st": 5,
+    "formant": 1.18
+  }
+}

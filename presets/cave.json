@@ -1,0 +1,12 @@
+{
+  "name": "Cave",
+  "category": "Places",
+  "icon": "🕳️",
+  "params": {
+    "echo_ms": 350,
+    "echo_feedback": 0.45,
+    "echo_mix": 0.35,
+    "reverb_size": 0.85,
+    "reverb_mix": 0.35
+  }
+}

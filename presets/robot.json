@@ -1,0 +1,12 @@
+{
+  "name": "Robot",
+  "category": "Sci-fi",
+  "icon": "🤖",
+  "params": {
+    "robot": 1,
+    "ring_hz": 110,
+    "ring_mix": 0.45,
+    "bitcrush_bits": 10,
+    "compress": 0.5
+  }
+}

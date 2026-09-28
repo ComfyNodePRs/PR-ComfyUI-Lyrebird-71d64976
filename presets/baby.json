@@ -1,0 +1,10 @@
+{
+  "name": "Baby",
+  "category": "Characters",
+  "icon": "👶",
+  "params": {
+    "pitch_st": 9,
+    "formant": 1.45,
+    "breath": 0.1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Child",
+  "category": "Characters",
+  "icon": "🧒",
+  "params": {
+    "pitch_st": 6,
+    "formant": 1.25
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Android",
+  "category": "Sci-fi",
+  "icon": "🦿",
+  "params": {
+    "robot": 1,
+    "pitch_st": 2,
+    "presence_db": 4,
+    "low_cut_hz": 200
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Cartoon",
+  "category": "Fun",
+  "icon": "🦆",
+  "params": {
+    "pitch_st": 7,
+    "formant": 1.3,
+    "presence_db": 6,
+    "compress": 0.5,
+    "vibrato_depth": 0.2,
+    "vibrato_rate": 7
+  }
+}

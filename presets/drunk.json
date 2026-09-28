@@ -1,0 +1,12 @@
+{
+  "name": "Drunk",
+  "category": "Fun",
+  "icon": "🥴",
+  "params": {
+    "stretch": 0.85,
+    "vibrato_depth": 0.8,
+    "vibrato_rate": 1.2,
+    "pitch_st": -1,
+    "chorus_mix": 0.3
+  }
+}

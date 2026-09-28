@@ -1,0 +1,13 @@
+{
+  "name": "Villain",
+  "category": "Characters",
+  "icon": "🦹",
+  "params": {
+    "pitch_st": -4,
+    "formant": 0.88,
+    "compress": 0.6,
+    "bass_db": 4,
+    "chorus_mix": 0.2,
+    "reverb_mix": 0.25
+  }
+}

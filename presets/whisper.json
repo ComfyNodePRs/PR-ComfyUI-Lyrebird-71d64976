@@ -1,0 +1,11 @@
+{
+  "name": "Whisper",
+  "category": "Spooky",
+  "icon": "🤫",
+  "params": {
+    "breath": 1,
+    "low_cut_hz": 250,
+    "presence_db": 5,
+    "compress": 0.5
+  }
+}

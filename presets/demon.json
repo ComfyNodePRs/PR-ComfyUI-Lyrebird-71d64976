@@ -1,0 +1,14 @@
+{
+  "name": "Demon",
+  "category": "Creatures",
+  "icon": "😈",
+  "params": {
+    "pitch_st": -10,
+    "formant": 0.7,
+    "chorus_mix": 0.4,
+    "drive_db": 8,
+    "presence_db": -4,
+    "reverb_size": 0.9,
+    "reverb_mix": 0.35
+  }
+}

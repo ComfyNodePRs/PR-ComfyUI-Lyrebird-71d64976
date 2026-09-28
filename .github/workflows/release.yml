@@ -1,0 +1,104 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re)release and whose Registry changelog to re-sync, e.g. v0.1.0 (skips re-publish)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  # A red tag releases and publishes nothing.
+  test:
+    uses: ./.github/workflows/test.yml
+    with:
+      ref: ${{ github.event.inputs.tag || github.ref_name }}
+
+  notes:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.notes.outputs.tag }}
+      notes: ${{ steps.notes.outputs.notes }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+
+      - name: Resolve tag and extract its CHANGELOG section
+        id: notes
+        env:
+          TAG_INPUT: ${{ github.event.inputs.tag }}
+        run: |
+          TAG="${TAG_INPUT:-$GITHUB_REF_NAME}"
+          v="${TAG#v}"
+          awk -v v="$v" '
+            $0 ~ "^## v?" v " " { f=1; next }
+            f && /^## / { exit }
+            f { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "No CHANGELOG section found for $v" >&2
+            exit 1
+          fi
+          cat notes.md
+          { echo "tag=$TAG"; echo "notes<<LYREBIRD_EOF"; cat notes.md; echo "LYREBIRD_EOF"; } >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: [test, notes]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # lets GITHUB_TOKEN create the release — this job only
+    steps:
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ needs.notes.outputs.tag }}
+          name: ${{ needs.notes.outputs.tag }}
+          body: ${{ needs.notes.outputs.notes }}
+
+  publish:
+    needs: [test, notes]
+    runs-on: ubuntu-latest
+    env:
+      COMFY_API_KEY: ${{ secrets.COMFY_API_KEY }}
+      PUBLISHER_ID: agarzon
+      NODE_ID: comfyui-lyrebird
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.notes.outputs.tag }}
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Publish to ComfyUI Registry
+        if: github.event_name == 'push' && env.COMFY_API_KEY != ''
+        run: |
+          pip install comfy-cli
+          comfy node publish --token "$COMFY_API_KEY"
+
+      - name: Sync version changelog to the Registry
+        # `comfy node publish` never sends a changelog; set it via the Registry API.
+        if: env.COMFY_API_KEY != ''
+        env:
+          TAG: ${{ needs.notes.outputs.tag }}
+          NOTES: ${{ needs.notes.outputs.notes }}
+        run: |
+          v="${TAG#v}"
+          body=$(printf '%s\n' "$NOTES" | jq -Rs '{changelog: ., deprecated: false}')
+          code=$(curl -sS -o resp.json -w '%{http_code}' -X PUT \
+            "https://api.comfy.org/publishers/$PUBLISHER_ID/nodes/$NODE_ID/versions/$v" \
+            -H "Authorization: Bearer $COMFY_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "$body")
+          echo "HTTP $code"; cat resp.json; echo
+          case "$code" in
+            2*) echo "Changelog synced for $v" ;;
+            *) echo "Failed to sync changelog (HTTP $code)" >&2; exit 1 ;;
+          esac

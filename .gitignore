@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Playwright MCP smoke-test output
+.playwright-mcp/
+
+# Claude Code (local only)
+.claude/
+CLAUDE.md
+HANDOFF.md
+
+# Design docs and mockups (kept out of the public repo)
+docs/superpowers/
+mockups/
+
+# Dev: sample files bind-mounted into the container
+docker/sample-files/
